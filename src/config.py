@@ -4,7 +4,7 @@ import torch
 # Define the number of epochs for training the CycleGAN model
 EPOCHS = 200
 # Define the batch size for training, set to 1 for unpaired image translation
-BATCH_SIZE = 1
+BATCH_SIZE = 2
 # Define the learning rate for the Adam optimizer
 LR = 0.0002
 # Define the beta1 parameter for the Adam optimizer, controlling the exponential decay rate for the first moment estimate
@@ -37,6 +37,11 @@ DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 # Define the interval for logging training progress (every 100 iterations)
 LOG_INTERVAL = 100
 # Define the interval for saving model checkpoints (every 10 epochs)
-SAVE_INTERVAL = 10
+SAVE_EVERY_STEPS = 1000
 #Define Image size
 IMAGE_SIZE = 512
+# Define the interval for saving generated images during training (every 1000 iterations)
+IMAGE_SAVE_EVERY_STEPS = 1000
+# Define the number of worker threads for loading data in parallel
+# NUM_WORKERS = 4
+
