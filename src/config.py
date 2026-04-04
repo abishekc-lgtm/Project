@@ -35,13 +35,13 @@ DATA_ROOT_B = 'data/flir_adas/images_thermal_train/data'
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 # Define the interval for logging training progress (every 100 iterations)
-LOG_INTERVAL = 100
+LOG_INTERVAL = 2000
 # Define the interval for saving model checkpoints (every 10 epochs)
 SAVE_EVERY_STEPS = 1000
 #Define Image size
 IMAGE_SIZE = 512
 # Define the interval for saving generated images during training (every 1000 iterations)
-IMAGE_SAVE_EVERY_STEPS = 1000
+IMAGE_SAVE_EVERY_STEPS = 2000
 # Define the number of worker threads for loading data in parallel
 # NUM_WORKERS = 4
 

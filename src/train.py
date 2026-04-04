@@ -101,7 +101,7 @@ def save_checkpoint(
     optimizer_D_B: optim.Optimizer,
     scaler: GradScaler,
     scheduler_G, scheduler_D_A, scheduler_D_B,
-    checkpoint_dir: str = "checkpoints",
+    checkpoint_dir: str = "checkpoints2",
     name_prefix: str = "cyclegan",
 ) -> None:
     """Save every piece of training state needed for a clean resume."""
@@ -463,19 +463,19 @@ def train():
                         f"| LR: {scheduler_G.get_last_lr()[0]:.2e}"
                     )
 
-                # ── Step checkpoint ────────────────────────────────────────
-                if global_step % SAVE_EVERY_STEPS == 0:
-                    save_checkpoint(
-                        epoch=epoch+1, step=step, global_step=global_step,
-                        model=model,
-                        optimizer_G=optimizer_G,
-                        optimizer_D_A=optimizer_D_A,
-                        optimizer_D_B=optimizer_D_B,
-                        scaler=scaler,
-                        scheduler_G=scheduler_G,
-                        scheduler_D_A=scheduler_D_A,
-                        scheduler_D_B=scheduler_D_B,
-                    )
+                # # ── Step checkpoint ────────────────────────────────────────
+                # if global_step % SAVE_EVERY_STEPS == 0:
+                #     save_checkpoint(
+                #         epoch=epoch+1, step=step, global_step=global_step,
+                #         model=model,
+                #         optimizer_G=optimizer_G,
+                #         optimizer_D_A=optimizer_D_A,
+                #         optimizer_D_B=optimizer_D_B,
+                #         scaler=scaler,
+                #         scheduler_G=scheduler_G,
+                #         scheduler_D_A=scheduler_D_A,
+                #         scheduler_D_B=scheduler_D_B,
+                #     )
 
                 # ── Image snapshot ─────────────────────────────────────────
                 if global_step % IMAGE_SAVE_EVERY == 0:
@@ -504,11 +504,11 @@ def train():
                 "scheduler_G_state":   scheduler_G.state_dict(),
                 "scheduler_D_A_state": scheduler_D_A.state_dict(),
                 "scheduler_D_B_state": scheduler_D_B.state_dict(),
-            }, f"checkpoints/cyclegan_epoch_{epoch+1}.pth")
-            print(f"Epoch checkpoint saved: checkpoints/cyclegan_epoch_{epoch+1}.pth")
+            }, f"checkpoints2/cyclegan_epoch_{epoch+1}.pth")
+            print(f"Epoch checkpoint saved: checkpoints2/cyclegan_epoch_{epoch+1}.pth")
 
     except KeyboardInterrupt:
-        path = (f"checkpoints/cyclegan_interrupt_"
+        path = (f"checkpoints2/cyclegan_interrupt_"
                 f"e{epoch+1:03d}_s{step:06d}_gs{global_step:08d}.pth")
         torch.save({
             "epoch":               epoch + 1,
